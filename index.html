@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deadline Buddy | Student Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" id="brandLink">
+          <img src="Logo.svg" alt="Deadline Buddy Logo" class="brand-logo">
+          <div>
+            <span class="brand-name">Deadline Buddy</span>
+            <span class="brand-tagline">Student Study Planner</span>
+          </div>
+        </a>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Close menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <span class="nav-group-label">OVERVIEW</span>
+          <button class="nav-item active" data-page="dashboard" type="button">
+            <span class="nav-icon">▦</span><span class="nav-label">Dashboard</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">ASSIGNMENTS</span>
+          <button class="nav-item" data-page="all" type="button">
+            <span class="nav-icon">☷</span><span class="nav-label">All Assignments</span>
+            <span class="nav-badge" id="navCountAll">0</span>
+          </button>
+          <button class="nav-item" data-page="pending" type="button">
+            <span class="nav-icon">◷</span><span class="nav-label">Pending</span>
+            <span class="nav-badge" id="navCountPending">0</span>
+          </button>
+          <button class="nav-item" data-page="in-progress" type="button">
+            <span class="nav-icon">◌</span><span class="nav-label">In Progress</span>
+            <span class="nav-badge" id="navCountInProgress">0</span>
+          </button>
+          <button class="nav-item" data-page="completed" type="button">
+            <span class="nav-icon">✓</span><span class="nav-label">Completed</span>
+            <span class="nav-badge" id="navCountCompleted">0</span>
+          </button>
+          <button class="nav-item" data-page="overdue" type="button">
+            <span class="nav-icon">!</span><span class="nav-label">Overdue</span>
+            <span class="nav-badge nav-badge-danger" id="navCountOverdue">0</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">ORGANISATION</span>
+          <button class="nav-item" data-page="subjects" type="button">
+            <span class="nav-icon">▤</span><span class="nav-label">Subjects</span>
+            <span class="nav-badge" id="navCountSubjects">0</span>
+          </button>
+          <button class="nav-item" data-page="settings" type="button">
+            <span class="nav-icon">⚙</span><span class="nav-label">Settings</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="storage-dot"></span>Saved locally in your browser
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Open menu">☰</button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Dashboard</h1>
+            <p class="topbar-meta">
+              <span id="welcomeMessage">Welcome back</span><span>·</span><time id="currentDateDisplay"></time>
+            </p>
+          </div>
+        </div>
+        <button id="topAddAssignmentBtn" class="btn btn-primary" type="button">+ Add Assignment</button>
+      </header>
+
+      <div id="statusMessage" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+      <main class="main-content">
+        <!-- DASHBOARD -->
+        <section id="dashboardView" class="view-section active">
+          <div class="welcome-card card">
+            <div>
+              <span class="welcome-tag">YOUR STUDY WORKSPACE</span>
+              <h2>Stay on top of your coursework.</h2>
+              <p id="dashboardSummaryText">Organise your assignments and never miss a deadline.</p>
+            </div>
+            <div class="welcome-actions">
+              <button id="quickAddBtn" class="btn btn-primary" type="button">+ Quick Add Assignment</button>
+              <button id="goToSubjectsBtn" class="btn btn-secondary" type="button">Manage Subjects</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <button class="stat-card" data-jump="all" type="button">
+              <span class="stat-label">Total Assignments</span>
+              <span class="stat-value" id="statTotal">0</span>
+              <span class="stat-description">All your tasks</span>
+            </button>
+            <button class="stat-card" data-jump="pending" type="button">
+              <span class="stat-label">Pending</span>
+              <span class="stat-value stat-pending" id="statPending">0</span>
+              <span class="stat-description">Not started</span>
+            </button>
+            <button class="stat-card" data-jump="in-progress" type="button">
+              <span class="stat-label">In Progress</span>
+              <span class="stat-value stat-progress" id="statInProgress">0</span>
+              <span class="stat-description">Currently working</span>
+            </button>
+            <button class="stat-card" data-jump="completed" type="button">
+              <span class="stat-label">Completed</span>
+              <span class="stat-value stat-completed" id="statCompleted">0</span>
+              <span class="stat-description">Successfully finished</span>
+            </button>
+            <button class="stat-card" data-jump="overdue" type="button">
+              <span class="stat-label">Overdue</span>
+              <span class="stat-value stat-overdue" id="statOverdue">0</span>
+              <span class="stat-description">Past the deadline</span>
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="progress-header">
+              <div>
+                <h2 class="card-title">Overall Completion</h2>
+                <p class="card-subtitle" id="progressDetailText">0 of 0 assignments completed</p>
+              </div>
+              <span class="progress-percentage" id="completionPercentage">0%</span>
+            </div>
+            <div class="progress-track" id="progressBarTrack" role="progressbar" aria-label="Assignment completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="progressBarFill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-columns">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Upcoming Deadlines</h2>
+                  <p class="card-subtitle">What needs your attention?</p>
+                </div>
+                <button id="viewAllUpcomingBtn" class="text-link" type="button">View all →</button>
+              </div>
+              <div id="upcomingDeadlinesList" class="compact-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Recently Added</h2>
+                  <p class="card-subtitle">Your latest assignments</p>
+                </div>
+                <button id="viewAllRecentBtn" class="text-link" type="button">View all →</button>
+              </div>
+              <div id="recentlyAddedList" class="compact-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ASSIGNMENTS -->
+        <section id="assignmentsView" class="view-section">
+          <div class="card toolbar-card">
+            <div class="search-box">
+              <span class="search-icon">⌕</span>
+              <label for="searchInput" class="sr-only">Search assignments</label>
+              <input type="search" id="searchInput" class="form-input search-input" placeholder="Search assignments...">
+            </div>
+
+            <div class="filter-controls">
+              <div class="filter-field">
+                <label for="statusFilter">Status</label>
+                <select id="statusFilter" class="form-select">
+                  <option value="All">All</option>
+                  <option value="Pending">Pending</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Overdue">Overdue</option>
+                </select>
+              </div>
+              <div class="filter-field">
+                <label for="priorityFilter">Priority</label>
+                <select id="priorityFilter" class="form-select">
+                  <option value="All">All</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <div class="filter-field">
+                <label for="subjectFilter">Subject</label>
+                <select id="subjectFilter" class="form-select">
+                  <option value="All">All</option>
+                </select>
+              </div>
+              <div class="filter-field">
+                <label for="sortSelect">Sort By</label>
+                <select id="sortSelect" class="form-select">
+                  <option value="earliest">Earliest deadline</option>
+                  <option value="latest">Latest deadline</option>
+                  <option value="priority">Highest priority</option>
+                  <option value="alphabetical">Alphabetical</option>
+                  <option value="recent">Recently added</option>
+                </select>
+              </div>
+              <button id="resetFiltersBtn" class="btn btn-secondary" type="button">Reset Filters</button>
+            </div>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-meta-bar"><span id="assignmentsResultCount">0 assignments</span></div>
+            <div class="table-responsive">
+              <table id="assignmentsTable" class="assignments-table">
+                <thead>
+                  <tr>
+                    <th>Assignment</th><th>Subject</th><th>Due Date</th>
+                    <th>Deadline</th><th>Priority</th><th>Status</th><th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="assignmentsTableBody"></tbody>
+              </table>
+            </div>
+            <div id="assignmentsEmptyState" class="empty-state hidden"></div>
+          </div>
+        </section>
+
+        <!-- SUBJECTS -->
+        <section id="subjectsView" class="view-section">
+          <div class="subjects-layout">
+            <div class="card">
+              <h2 class="card-title">Add a Subject</h2>
+              <p class="card-subtitle">Organise your assignments by university subject.</p>
+              <form id="subjectForm" novalidate>
+                <div class="form-group">
+                  <label for="subjectNameInput">Subject Name</label>
+                  <div class="inline-form-row">
+                    <input type="text" id="subjectNameInput" class="form-input" placeholder="e.g. Software Engineering" maxlength="60" required>
+                    <button class="btn btn-primary" type="submit">Add Subject</button>
+                  </div>
+                  <p id="subjectError" class="field-error hidden"></p>
+                </div>
+              </form>
+              <div class="suggestions-block">
+                <span class="suggestions-label">Quick suggestions</span>
+                <div id="subjectSuggestions" class="suggestion-chips">
+                  <button class="chip-btn" data-subject="Software Engineering" type="button">+ Software Engineering</button>
+                  <button class="chip-btn" data-subject="Web Development" type="button">+ Web Development</button>
+                  <button class="chip-btn" data-subject="Database Systems" type="button">+ Database Systems</button>
+                  <button class="chip-btn" data-subject="Data Structures" type="button">+ Data Structures</button>
+                  <button class="chip-btn" data-subject="Discrete Mathematics" type="button">+ Discrete Mathematics</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Your Subjects</h2>
+                <span id="subjectsTotalCount" class="result-count">0 subjects</span>
+              </div>
+              <div id="subjectsList" class="subjects-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settingsView" class="view-section">
+          <div class="settings-grid">
+            <div class="card">
+              <div class="settings-icon">↓</div>
+              <h2 class="card-title">Export Backup</h2>
+              <p class="card-subtitle">Download your assignments and subjects as a JSON backup file.</p>
+              <button id="exportJsonBtn" class="btn btn-primary" type="button">Export Data to JSON</button>
+            </div>
+
+            <div class="card">
+              <div class="settings-icon">↑</div>
+              <h2 class="card-title">Import Backup</h2>
+              <p class="card-subtitle">Restore your assignments and subjects from a previous backup.</p>
+              <div class="settings-action">
+                <label for="importJsonInput" class="btn btn-secondary">Choose JSON File</label>
+                <input type="file" id="importJsonInput" accept=".json,application/json" class="sr-only">
+                <span id="importFileName" class="file-name-hint">No file selected</span>
+              </div>
+            </div>
+
+            <div class="card danger-card">
+              <div class="settings-icon">!</div>
+              <h2 class="card-title">Clear Application Data</h2>
+              <p class="card-subtitle">Permanently delete all assignments and subjects from this browser.</p>
+              <button id="clearDataBtn" class="btn btn-danger" type="button">Clear All Data</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT ASSIGNMENT MODAL -->
+  <div id="assignmentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="welcome-tag">ASSIGNMENT DETAILS</span>
+          <h2 id="modalTitle">Add Assignment</h2>
+        </div>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <form id="assignmentForm" class="modal-body" novalidate>
+        <div class="form-group">
+          <label for="assignmentTitle">Assignment Title <span>*</span></label>
+          <input type="text" id="assignmentTitle" class="form-input" placeholder="e.g. Portfolio Website" maxlength="100" required>
+          <p id="titleError" class="field-error hidden"></p>
+        </div>
+
+        <div class="form-row-two">
+          <div class="form-group">
+            <label for="assignmentSubject">Subject <span>*</span></label>
+            <select id="assignmentSubject" class="form-select" required>
+              <option value="">Select a subject...</option>
+            </select>
+            <button id="toggleInlineSubjectBtn" class="text-link small-link" type="button">+ Quick add subject</button>
+            <div id="inlineSubjectBox" class="inline-subject-box hidden">
+              <input type="text" id="inlineSubjectInput" class="form-input" placeholder="Subject name" maxlength="60">
+              <button id="inlineSubjectAddBtn" class="btn btn-secondary btn-sm" type="button">Add</button>
+            </div>
+            <p id="subjectFieldError" class="field-error hidden"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="assignmentDueDate">Due Date <span>*</span></label>
+            <input type="date" id="assignmentDueDate" class="form-input" required>
+            <p id="dueDateError" class="field-error hidden"></p>
+          </div>
+        </div>
+
+        <div class="form-row-two">
+          <div class="form-group">
+            <label for="assignmentPriority">Priority</label>
+            <select id="assignmentPriority" class="form-select">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+            <p id="priorityError" class="field-error hidden"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="assignmentStatus">Status</label>
+            <select id="assignmentStatus" class="form-select">
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <p id="statusError" class="field-error hidden"></p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="assignmentDescription">Description</label>
+            <span id="descriptionCharCount" class="char-count">0 / 500</span>
+          </div>
+          <textarea id="assignmentDescription" class="form-textarea" rows="4" maxlength="500" placeholder="Add assignment instructions or personal notes..."></textarea>
+          <p id="descriptionError" class="field-error hidden"></p>
+        </div>
+
+        <div class="modal-footer">
+          <button id="cancelModalBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="saveAssignmentBtn" class="btn btn-primary" type="submit">Save Assignment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
